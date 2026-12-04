@@ -2,13 +2,13 @@
 
 ## Auteur.trices
 
-- A
-- B
+- BAKNINE Nouhaila
+- ELHAMDAOUI Safae
 
 ## Choix qui dévient des préconisations des sujets de TP
 
 - `Value` (valeurs entières et fermetures), `IceCube` (glaçons) et le type `Env` sont définis dans le paquet `evaluator` et non dans `ast`. Les valeurs relèvent de la sémantique, donc du back end de l'interpréteur, et non de la syntaxe abstraite.
-- Les mots-clés (`let`, `in`, `ifz`, `then`, `else`, `fun`, `->`, `fix`) sont des lexèmes implicites de la grammaire, donc prioritaires sur les identificateurs de variables.
+- La grammaire a une règle d'entrée `program : term EOF`, absente du sujet, pour que l'analyse échoue si une partie de l'entrée ne peut pas être analysée (par exemple `1 + 2 )`). Le visiteur a une méthode `visitProgram` correspondante.- Les mots-clés (`let`, `in`, `ifz`, `then`, `else`, `fun`, `->`, `fix`) sont des lexèmes implicites de la grammaire, donc prioritaires sur les identificateurs de variables.
 - Priorités dans la grammaire, de la plus forte à la plus faible : application (associative à gauche), `*` et `/`, `+` et `-`, puis `let`, `ifz`, `fun` et `fix`. L'application est donc prioritaire sur l'arithmétique, et `fun` est associative à droite.
 - Les entiers sont emballés et déballés par les conversions implicites `int2Val` (`Int => Value`) et `val2Int` (`Value => Int`), comme préconisé. `val2Int` lève une `InterpretationException` si la valeur n'est pas un entier.
 - Les erreurs d'exécution (variable non définie, division par zéro, application d'un non-fonction, opérande non entier) lèvent une `InterpretationException`. Les erreurs de typage lèvent une `TypeError`.
@@ -26,9 +26,8 @@
 
 ### Ce qui ne marche pas ou qui manque
 
-- Le typage est monomorphe : `let` ne généralise pas le type de la variable liée (voir la réponse à la question ci-dessous).
+- Le typage est monomorphe : `let` ne généralise pas le type de la variable liée .
 - Pas de commentaires dans le langage (la grammaire n'en définit pas).
-- Pas de règle d'entrée imposant la fin du fichier (`EOF`) dans la grammaire : une entrée dont seule une partie est analysable peut être acceptée sans erreur.
 - `fix x x` boucle indéfiniment à l'évaluation, ce qui est le comportement attendu pour ce programme.
 - Pas de phase d'analyse sémantique séparée : les variables non définies sont détectées par le typage ou, à défaut, par l'évaluateur.
 
